@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Beautiful Mom ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:Georgia,serif;
+min-height:100vh;
+background:linear-gradient(135deg,#ffe4ec,#fce1d7,#e8e6ff);
+color:#674455;
+text-align:center;
+overflow-x:hidden;
+}
+
+.container{padding:45px 20px;max-width:600px;margin:auto}
+.flower{font-size:65px;animation:float 3s infinite ease-in-out}
+h1{font-size:36px;margin:20px 0;color:#a34c70}
+h2{color:#a34c70;margin-bottom:12px}
+p{font-size:17px;line-height:1.9;margin:15px 0}
+
+.card{
+background:rgba(255,255,255,.75);
+padding:27px;
+border-radius:25px;
+margin:25px 0;
+box-shadow:0 8px 30px #b8799430;
+}
+
+button{
+border:none;
+padding:15px 24px;
+border-radius:30px;
+background:#bc6689;
+color:white;
+font-size:15px;
+margin:10px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{background:#934766;transform:translateY(-2px)}
+#letter{display:none;animation:appear 1s ease}
+
+.circle{
+width:110px;height:110px;border-radius:50%;
+background:#e7a6c1;margin:30px auto;
+animation:breathe 8s ease-in-out infinite;
+box-shadow:0 0 35px #e7a6c180;
+}
+
+#breathing{font-size:18px;color:#a34c70}
+.heart{
+position:fixed;bottom:-30px;
+animation:rise 7s linear forwards;
+pointer-events:none;z-index:10;
+}
+
+footer{margin-top:45px;font-style:italic;font-size:14px;padding-bottom:25px}
+
+@keyframes float{50%{transform:translateY(-15px)}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.5)}}
+@keyframes rise{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+
+<body>
+
+<audio id="backgroundMusic" loop preload="none">
+<source src="mom-music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<div class="flower">🌷</div>
+
+<h1>Hey Mom ❤️</h1>
+
+<p>I know today might not be the easiest day, but I wanted to remind you of something...</p>
+
+<div class="card">
+<h2>You are deeply loved. 💗</h2>
+<p>You don't always have to be strong. You don't always have to have everything figured out. You deserve moments of peace, happiness and a little time to breathe.</p>
+<p>The world is lucky to have you, and I'm even luckier to call you my mom.</p>
+</div>
+
+<div class="card">
+<div style="font-size:30px">🎵</div>
+<h2>A little music for your heart</h2>
+<p>Let the music remind you that beautiful moments are still ahead.</p>
+<button onclick="toggleMusic()" id="musicButton">🎵 Play peaceful music</button>
+</div>
+
+<div class="card">
+<h2>A little moment of peace 🌿</h2>
+<p>Take a slow, comfortable breath. There's no rush.</p>
+<div class="circle"></div>
+<div id="breathing">Breathe in gently... 🌸</div>
+</div>
+
+<button onclick="showLetter()">Open your little surprise 💌</button>
+
+<div class="card" id="letter">
+<h2>Dear Mom, ❤️</h2>
+<p>If I could give you one thing in this world, it would be the ability to see yourself through my eyes.</p>
+<p>You would see someone precious, someone strong, someone wonderful and someone whose presence means more than words can explain.</p>
+<p>Thank you for everything you do, including the little things that sometimes go unnoticed.</p>
+<p>Whatever today has brought, I hope tomorrow brings you lighter moments and beautiful reasons to smile.</p>
+<h2>I LOVE YOU, MOM! 🌹</h2>
+<p>Forever grateful to be your child. ❤️</p>
+</div>
+
+<button onclick="changeMessage()">Give me another reason to smile ✨</button>
+
+<div class="card">
+<p id="smile">You are someone's answered prayer. ❤️</p>
+</div>
+
+<div class="flower">🌸 🦋 🌸</div>
+
+<footer>
+Made with endless love, just for you. ❤️
+<br>From your child.
+</footer>
+
+</div>
+
+<script>
+
+// BACKGROUND MUSIC
+
+const music = document.getElementById("backgroundMusic");
+const musicButton = document.getElementById("musicButton");
+
+let fading = false;
+const targetVolume = 0.35;
+
+music.volume = 0;
+
+async function fadeTo(target){
+const start = music.volume;
+const steps = 36;
+const duration = 1800;
+
+for(let i=1;i<=steps;i++){
+const progress=i/steps;
+music.volume=Math.max(0,Math.min(1,start+(target-start)*progress));
+await new Promise(resolve=>setTimeout(resolve,duration/steps));
+}
+}
+
+async function toggleMusic(){
+if(fading)return;
+fading=true;
+
+if(music.paused){
+try{
+await music.play();
+musicButton.textContent="⏸ Pause music";
+await fadeTo(targetVolume);
+}catch(error){
+musicButton.textContent="🎵 Tap to try again";
+}
+}else{
+await fadeTo(0);
+music.pause();
+musicButton.textContent="🎵 Play peaceful music";
+}
+
+fading=false;
+}
+
+// SURPRISE LETTER
+
+function showLetter(){
+const letter=document.getElementById("letter");
+letter.style.display="block";
+letter.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+// RANDOM MESSAGES
+
+const messages=[
+"You deserve happiness, Mom. 🌸",
+"Your efforts never go unnoticed. ❤️",
+"You are appreciated more than you know. 🌷",
+"May your heart find a little peace today. 🦋",
+"You make life beautiful just by being you. 💗",
+"It's okay to pause and take things one step at a time. 🌿",
+"You are stronger than you think, and loved more than you know. ❤️"
+];
+
+let index=0;
+
+function changeMessage(){
+index=(index+1)%messages.length;
+document.getElementById("smile").textContent=messages[index];
+}
+
+// FLOATING HEARTS
+
+setInterval(()=>{
+const heart=document.createElement("div");
+heart.className="heart";
+
+const symbols=["❤️","💗","🌸","🦋","💕"];
+heart.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(15+Math.random()*20)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),7000);
+},900);
+
+// BREATHING GUIDE
+
+let breatheIn=true;
+
+setInterval(()=>{
+document.getElementById("breathing").textContent=
+breatheIn?"Breathe in gently... 🌸":"And slowly breathe out... 🌿";
+
+breatheIn=!breatheIn;
+},4000);
+
+</script>
+</body>
+</html>
